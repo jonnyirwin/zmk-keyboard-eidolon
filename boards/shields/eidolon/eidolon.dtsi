@@ -4,13 +4,15 @@
  *
  * Wiring (mirrored boards, but each half is an independent wireless unit
  * with its own net->pin map -- the maps differ between halves):
- *   cols C0-C4 (pinky..inner) -> XIAO D0-D4   (both halves)
- *   LEFT  rows R0,R1,R2,R3 (top/home/bottom/thumb) -> D5, D6, D8, D7
- *   RIGHT rows R0,R1,R2,R3                          -> D10, D9, D8, D7
+ *   LEFT  cols C0-C4 (pinky..inner)                 -> D0, D1, D2, D3, D4
+ *   LEFT  rows R0,R1,R2,R3 (top/home/bottom/thumb)  -> D5, D6, D8, D7
+ *   RIGHT cols C0-C4                                -> D10, D9, D8, D7, D6
+ *   RIGHT rows R0,R1,R2,R3                          -> D4, D5, D3, D2
+ * RIGHT is the rev 2 PCB; rev 1 boards need the firmware from before this change.
  *   COL2ROW diodes.
  *
- * This dtsi defines the LEFT row mapping in kscan0; the right overlay
- * overrides row-gpios to match the right board.
+ * This dtsi defines the LEFT mapping in kscan0; the right overlay
+ * overrides col-gpios and row-gpios to match the right board.
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>

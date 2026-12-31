@@ -114,13 +114,15 @@ COL2ROW diode matrix. The halves are mirrored boards but each is an independent 
 
 | Net | Role | Left XIAO pin | Right XIAO pin |
 |-----|------|---------------|----------------|
-| C0–C4 | columns, pinky → inner | D0–D4 | D0–D4 |
-| R0 | row: top | D5 | D10 |
-| R1 | row: home | D6 | D9 |
-| R2 | row: bottom | D8 | D8 |
-| R3 | row: thumb | D7 | D7 |
+| C0–C4 | columns, pinky → inner | D0, D1, D2, D3, D4 | D10, D9, D8, D7, D6 |
+| R0 | row: top | D5 | D4 |
+| R1 | row: home | D6 | D5 |
+| R2 | row: bottom | D8 | D3 |
+| R3 | row: thumb | D7 | D2 |
 
-The shared `eidolon.dtsi` carries the left row mapping; `eidolon_right.overlay` overrides `row-gpios` for the right board. The right half also maps its columns reversed in the matrix transform via `col-offset = <5>`.
+The right-hand column is for the **rev 2 PCB**. Rev 1 right halves (rows on D7–D10) will not work with it; the left half is the same on both.
+
+The shared `eidolon.dtsi` carries the left mapping; `eidolon_right.overlay` overrides `col-gpios` and `row-gpios` for the right board. The right half also maps its columns reversed in the matrix transform via `col-offset = <5>`.
 
 Power: battery + → slide switch → XIAO `B+`; battery − → GND. Battery voltage sensing is built into the `seeeduino_xiao_ble` board definition — no shield config needed. Deep sleep is enabled (`CONFIG_ZMK_SLEEP=y`, 15 min idle default); any keypress wakes the half.
 
